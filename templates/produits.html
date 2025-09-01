@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Liste des Produits</h2>
+<a href="{{ url_for('ajouter_produit') }}" class="btn btn-primary mb-3">Ajouter un produit</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Code</th>
+            <th>Nom</th>
+            <th>Prix Unitaire</th>
+            <th>Stock</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for produit in produits %}
+        <tr>
+            <td>{{ produit[1] }}</td>
+            <td>{{ produit[2] }}</td>
+            <td>{{ produit[3] }}</td>
+            <td>{{ produit[4] }}</td>
+
+
+<td>
+    <!-- Bouton Modifier -->
+    <a href="{{ url_for('modifier_produit', code=produit[1]) }}" 
+       class="btn btn-sm btn-warning">
+       Modifier
+    </a>
+
+    <!-- Bouton Supprimer -->
+    <form action="{{ url_for('supprimer_produit', code=produit[1]) }}" 
+          method="post" style="display:inline;">
+        <button type="submit" class="btn btn-sm btn-danger"
+                onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
+            Supprimer
+        </button>
+    </form>
+</td>
+
+
+
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

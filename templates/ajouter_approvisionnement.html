@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvel Approvisionnement</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">Nouvel Approvisionnement</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="post">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Produit (Code - Nom - Prix)</th>
+                        <th>Quantité</th>
+                        <th>Prix Unitaire (FCFA)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(10) %}
+                    <tr>
+                        <td>
+                            <select name="codeproduit_{{ i }}" class="form-select">
+                                <option value="">-- Choisir --</option>
+                                {% for p in produits %}
+                                <option value="{{ p.code_produit }}">
+                                    {{ p.code_produit }} - {{ p.nom }} ({{ p.prix_unitaire }} FCFA)
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td><input type="number" name="quantite_{{ i }}" class="form-control" min="1"></td>
+                        <td><input type="number" name="prix_{{ i }}" class="form-control" step="0.01" min="0"></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-success">Enregistrer</button>
+            <a href="{{ url_for('liste_approvisionnements') }}" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+

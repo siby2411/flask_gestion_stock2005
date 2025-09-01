@@ -1,0 +1,31 @@
+{% extends "index.html" %}
+
+{% block content %}
+<h2>État des Approvisionnements</h2>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Numéro Appro</th>
+            <th>Date</th>
+            <th>Total (FCFA)</th>
+            <th>Détails</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appro in approvisionnements %}
+        <tr>
+            <td>{{ appro.numero_appro }}</td>
+            <td>{{ appro.date }}</td>
+            <td>{{ appro.total_montant }}</td>
+            <td>
+                <a href="{{ url_for('detail_approvisionnement', numero_appro=appro.numero_appro) }}" class="btn btn-sm btn-primary">
+                    Voir Détails
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

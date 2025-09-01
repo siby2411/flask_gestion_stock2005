@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Liste des Fournisseurs</h2>
+<a href="{{ url_for('ajouter_fournisseur') }}" class="btn btn-success mb-3">Ajouter Fournisseur</a>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Code Fournisseur</th>
+            <th>Nom</th>
+            <th>Adresse</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for f in fournisseurs %}
+        <tr>
+            <td>{{ f.code_fournisseur }}</td>
+            <td>{{ f.nom }}</td>
+            <td>{{ f.adresse }}</td>
+            <td>{{ f.telephone }}</td>
+            <td>
+                <a href="{{ url_for('modifier_fournisseur', id=f.id) }}" class="btn btn-primary btn-sm">Modifier</a>
+
+
+<a href="{{ url_for('afficher_fournisseurs') }}">Liste des fournisseurs</a>
+
+
+                <a href="{{ url_for('supprimer_fournisseur', id=f.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Voulez-vous supprimer ce fournisseur ?')">Supprimer</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

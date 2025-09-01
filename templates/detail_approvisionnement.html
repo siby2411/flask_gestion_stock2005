@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail Approvisionnement</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">Détail Approvisionnement</h2>
+
+        {% if appro %}
+        <div class="mb-3">
+            <p><strong>Numéro Approvisionnement:</strong> {{ appro.numero_appro }}</p>
+            <p><strong>Date:</strong> {{ appro.date }}</p>
+            <p><strong>Nombre de lignes:</strong> {{ appro.nb_lignes }}</p>
+            <p><strong>Total (FCFA):</strong> {{ appro.total_montant }}</p>
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Code Produit</th>
+                    <th>Nom Produit</th>
+                    <th>Quantité</th>
+                    <th>Prix Unitaire (FCFA)</th>
+                    <th>Montant (FCFA)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in details %}
+                <tr>
+                    <td>{{ d.codeproduit }}</td>
+                    <td>{{ d.nom }}</td>
+                    <td>{{ d.quantite }}</td>
+                    <td>{{ "{:,.2f}".format(d.prix) }}</td>
+                    <td>{{ "{:,.2f}".format(d.montant) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-warning">Aucun détail trouvé pour cet approvisionnement.</div>
+        {% endif %}
+
+        <a href="{{ url_for('liste_approvisionnements') }}" class="btn btn-primary mt-3">Retour à la liste</a>
+    </div>
+</div>
+
+</body>
+</html>
+

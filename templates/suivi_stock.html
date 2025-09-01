@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Suivi du Stock</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .stock-negatif { background-color: #f8d7da; }
+    .best-product { background-color: #d4edda; }
+</style>
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="mb-4">Suivi du Stock des Produits</h2>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Code Produit</th>
+                <th>Nom Produit</th>
+                <th>Stock Initial</th>
+                <th>Total Approvisionné</th>
+                <th>Montant Appro (FCFA)</th>
+                <th>Total Ventes</th>
+                <th>Stock Réel</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in produits %}
+            <tr class="{% if p.stock_reel_calcul < 0 %}stock-negatif{% elif p.total_ventes >= 5 %}best-product{% endif %}">
+                <td>{{ p.code_produit }}</td>
+                <td>{{ p.nom }}</td>
+                <td>{{ p.stock_initial }}</td>
+                <td>{{ p.total_appro }}</td>
+                <td>{{ "{:,.2f}".format(p.montant_appro) }}</td>
+                <td>{{ p.total_ventes }}</td>
+                <td>{{ p.stock_reel_calcul }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="mt-5">Historique Approvisionnements vs Ventes</h3>
+    <canvas id="historiqueChart" height="100"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById('historiqueChart').getContext('2d');
+
+const labels = [...new Set([
+    {% for key, val in historique.items() %}
+        '{{ key[1] }}'{% if not loop.last %},{% endif %}
+    {% endfor %}
+])];
+
+const datasets = [
+    {% for p in produits %}
+    {
+        label: '{{ p.nom }} - Appro',
+        data: [
+            {% for label in labels %}
+                {{ historique.get((p.code_produit, label), {}).get("appro",0) }}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ],
+        borderColor: 'rgba({{ (loop.index0*30)%255 }}, {{ (loop.index0*60)%255 }}, {{ (loop.index0*90)%255 }}, 1)',
+        backgroundColor: 'rgba({{ (loop.index0*30)%255 }}, {{ (loop.index0*60)%255 }}, {{ (loop.index0*90)%255 }}, 0.2)',
+        tension: 0.3
+    },
+    {
+        label: '{{ p.nom }} - Ventes',
+        data: [
+            {% for label in labels %}
+                {{ historique.get((p.code_produit, label), {}).get("ventes",0) }}{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ],
+        borderColor: 'rgba({{ (loop.index0*90)%255 }}, {{ (loop.index0*30)%255 }}, {{ (loop.index0*60)%255 }}, 1)',
+        backgroundColor: 'rgba({{ (loop.index0*90)%255 }}, {{ (loop.index0*30)%255 }}, {{ (loop.index0*60)%255 }}, 0.2)',
+        tension: 0.3
+    },
+    {% endfor %}
+];
+
+new Chart(ctx, {
+    type: 'line',
+    data: { labels: labels, datasets: datasets },
+    options: {
+        responsive: true,
+        plugins: { legend: { position: 'top' } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+</body>
+</html>
+

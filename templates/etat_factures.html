@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="mb-4">État des Factures</h2>
+
+        <!-- Formulaire de filtre -->
+        <form method="POST" class="row g-3 mb-4">
+            <div class="col-md-3">
+                <select name="type_etat" id="type_etat" class="form-select" required>
+                    <option value="">-- Choisir un filtre --</option>
+                    <option value="jour">Par Jour</option>
+                    <option value="mois">Par Mois</option>
+                    <option value="annee">Par Année</option>
+                    <option value="periode">Par Période</option>
+                </select>
+            </div>
+
+            <!-- Champs dynamiques -->
+            <div id="filtre-champs" class="row g-2"></div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Afficher</button>
+            </div>
+        </form>
+
+        {% if filtre %}
+            <h4 class="text-center text-success">{{ filtre }}</h4>
+            <table class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Numéro Facture</th>
+                        <th>Date</th>
+                        <th>Montant Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in factures %}
+                        <tr>
+                            <td>{{ f[0] }}</td>
+                            <td>{{ f[1] }}</td>
+                            <td>{{ f[2] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.getElementById("type_etat").addEventListener("change", function(){
+    let value = this.value;
+    let champs = document.getElementById("filtre-champs");
+    champs.innerHTML = "";
+
+    if(value === "jour"){
+        champs.innerHTML = `<div class="col-md-3"><input type="date" name="jour" class="form-control" required></div>`;
+    } 
+    else if(value === "mois"){
+        champs.innerHTML = `
+            <div class="col-md-3"><input type="number" name="mois" min="1" max="12" class="form-control" placeholder="Mois" required></div>
+            <div class="col-md-3"><input type="number" name="annee" class="form-control" placeholder="Année" required></div>`;
+    }
+    else if(value === "annee"){
+        champs.innerHTML = `<div class="col-md-3"><input type="number" name="annee" class="form-control" placeholder="Année" required></div>`;
+    }
+    else if(value === "periode"){
+        champs.innerHTML = `
+            <div class="col-md-3"><input type="date" name="debut" class="form-control" required></div>
+            <div class="col-md-3"><input type="date" name="fin" class="form-control" required></div>`;
+    }
+});
+</script>
+{% endblock %}
+

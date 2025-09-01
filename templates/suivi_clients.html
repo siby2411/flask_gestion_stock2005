@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Suivi Clients</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="mb-4">📊 Suivi des Clients</h2>
+    <div class="card shadow p-3">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Client</th>
+                    <th>Total Factures</th>
+                    <th>Total Payé</th>
+                    <th>Créance (Restant dû)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set total_factures = 0 %}
+                {% set total_paye = 0 %}
+                {% set total_creance = 0 %}
+
+                {% for client in clients %}
+                <tr>
+                    <td>{{ client[1] }} {{ client[2] }}</td>
+                    <td>{{ client[3] }} F</td>
+                    <td>{{ client[4] }} F</td>
+                    <td class="text-danger fw-bold">{{ client[5] }} F</td>
+                </tr>
+                {% set total_factures = total_factures + client[3] %}
+                {% set total_paye = total_paye + client[4] %}
+                {% set total_creance = total_creance + client[5] %}
+                {% endfor %}
+            </tbody>
+            <tfoot class="table-secondary fw-bold">
+                <tr>
+                    <td>Total Général</td>
+                    <td>{{ total_factures }} F</td>
+                    <td>{{ total_paye }} F</td>
+                    <td>{{ total_creance }} F</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+</body>
+</html>

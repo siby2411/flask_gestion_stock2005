@@ -1,0 +1,19 @@
+
+L’éditeur nano (par défaut dans WSL) n’a pas une vraie “sélection multiple” 
+comme VSCode ou Vim, mais tu peux quand même sélectionner/copier/supprimer des blocs de lignes
+ efficacement avec les raccourcis intégrés.
+
+Voici les méthodes pratiques :
+
+1. Marquer et couper plusieurs lignes
+Ctrl + ^   (Ctrl + Maj + 6 sur certains claviers)
+Ctrl + K
+Ctrl + U
+
+Mets ton curseur au début du bloc.
+
+Active le marquage avec :
+
+
+
+WEB  DESIGN  
