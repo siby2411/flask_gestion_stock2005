@@ -2,65 +2,75 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Gestion Restaurant{% endblock %}</title>
+    <title>{% block title %}Restaurant{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="/">Restaurant</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('index') }}">Restaurant</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-                <!-- CRUD -->
-                <li class="nav-item"><a class="nav-link" href="{{ url_for('suivi_clients') }}">Clients</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ url_for('afficher_produits') }}">Produits</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ url_for('afficher_fournisseurs') }}">Fournisseurs</a></li>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                <!-- États Factures -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="facturesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        États Factures
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="facturesDropdown">
-                        <li><a class="dropdown-item" href="{{ url_for('etat_factures') }}">Par Jour/Mois/Année/Période</a></li>
-                    </ul>
-                </li>
+        <!-- Produits -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('afficher_produits') }}">Produits</a>
+        </li>
 
-                <!-- Suivi -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="suiviDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Suivi
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="suiviDropdown">
-                        <li><a class="dropdown-item" href="{{ url_for('suivi_clients') }}">Suivi Clients (Créances)</a></li>
-                        <li><a class="dropdown-item" href="{{ url_for('suivi_fournisseurs') }}">Suivi Fournisseurs (Dettes)</a></li>
-                        
-                    </ul>
-                </li>
+        <!-- Clients -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('afficher_clients') }}">Clients</a>
+        </li>
 
-                <!-- Exports -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="exportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Export
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="exportsDropdown">
-                        <li><a class="dropdown-item" href="{{ url_for('export_pdf') }}">Export PDF</a></li>
+        <!-- Fournisseurs -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('afficher_fournisseurs') }}">Fournisseurs</a>
+        </li>
 
-                    </ul>
-                </li>
+        <!-- Factures -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('ajouter_facture') }}">Ajouter Facture</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('etat_factures') }}">État Factures</a>
+        </li>
 
-            </ul>
-        </div>
+        <!-- Approvisionnements -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('ajouter_approvisionnement') }}">Ajouter Approvisionnement</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('etat_approvisionnements') }}">État Approvisionnements</a>
+        </li>
+
+        <!-- Suivi Stock -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('suivi_stock') }}">Suivi Stock</a>
+        </li>
+
+        <!-- Top Produits -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('top_produits') }}">Top Produits</a>
+        </li>
+
+        <!-- Stock Seuil -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('stock_seuil') }}">Stock Seuil</a>
+        </li>
+
+      </ul>
     </div>
+  </div>
 </nav>
 
 <div class="container mt-4">
-    {% block content %}{% endblock %}
+    {% block content %}
+    {% endblock %}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

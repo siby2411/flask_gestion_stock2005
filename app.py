@@ -1050,6 +1050,72 @@ def etat_approvisionnements():
 
 
 
+@app.route('/top_produits', methods=['GET', 'POST'])
+def top_produits():
+    produits = []
+    if request.method == 'POST':
+        date_debut = request.form['date_debut']
+        date_fin = request.form['date_fin']
+        try:
+            conn = get_connection()
+            cur = conn.cursor()
+            query = """
+                SELECT p.code,
+                       p.nom,
+                       SUM(df.quantite) AS total_vendu,
+                       SUM(df.quantite * df.prix_unitaire) AS chiffre_affaire,
+                       p.stock_reel
+                FROM detail_facture df
+                JOIN produit p ON df.id_produit = p.id
+                JOIN facture f ON df.id_facture = f.id
+                WHERE f.date_facture BETWEEN %s AND %s
+                GROUP BY p.code, p.nom, p.stock_reel
+                ORDER BY total_vendu DESC
+                LIMIT 10;
+            """
+            cur.execute(query, (date_debut, date_fin))
+            produits = cur.fetchall()
+        except Exception as e:
+            flash(f"Erreur lors de la récupération : {str(e)}", "error")
+        finally:
+            cur.close()
+            conn.close()
+    return render_template("top_produits.html", produits=produits)
+
+
+
+
+
+
+@app.route('/stock_seuil', methods=['GET', 'POST'])
+def stock_seuil():
+    produits = []
+    if request.method == 'POST':
+        seuil = int(request.form['seuil'])
+        try:
+            conn = get_connection()
+            cur = conn.cursor()
+            cur.execute("""
+                SELECT code, nom, stock_reel, prix_unitaire
+                FROM produit
+                WHERE stock_reel < %s
+            """, (seuil,))
+            produits = cur.fetchall()
+        except Exception as e:
+            flash(f"Erreur lors de la récupération : {str(e)}", "error")
+        finally:
+            cur.close()
+            conn.close()
+    return render_template("stock_seuil.html", produits=produits)
+
+
+
+
+
+
+
+
+
 
 
 
